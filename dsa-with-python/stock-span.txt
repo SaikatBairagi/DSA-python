@@ -1,0 +1,29 @@
+1. I get the list containing the stock prices 1<= stock <= 100000
+2. Start
+3. take a stack = [] & push the first item to it because there are no stock price yet also one for rally = []
+
+4. Loop i from 1 to len(stock)
+    temp_stock = []
+    current_price = stock[i]
+    if current_price< stack[-1]
+        push to the stack
+    else
+        stack.pop() & push to temp_stock
+        while (stack and stack[-1]<current_price)
+            temp_stock.append(stack.pop())
+    rally.append(len(temp_stock) + 1)
+    clear stack and build from temp_stock in the reverse order and add current_price to last
+5. return the rally
+
+Other approach
+1.take a stack =[], rally = []
+2. Loop through the stock input
+    stack = (index, stock_price)
+3. while stack:
+    index, price = stack.pop()
+    for item in stack[::-1]:
+        i, item_price = item
+        if(item_price>price):
+            rally[index] = index - i +1
+return rally
+
